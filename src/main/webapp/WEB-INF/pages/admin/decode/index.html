@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/admin">
+<head>
+    <title>注册信息解密</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/admin/}" href="/admin/">主页</a>
+            </li>
+            <li class="active">注册信息解密</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    注册信息解密
+                </h1>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <form class="form-horizontal" role="form" method="post" th:object="${decodeModel}">
+                        <!-- #section:elements.form -->
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="requestCode"> 请求码 </label>
+
+                            <div class="col-sm-9">
+                                <textarea rows="8" th:field="*{requestCode}" class="col-xs-10 col-sm-6"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group" th:if="*{requestDecode} != null">
+                            <label class="col-sm-3 control-label no-padding-right" for="requestDecode"> 解密 </label>
+
+                            <div class="col-sm-9">
+                                <textarea rows="5" th:field="*{requestDecode}" class="col-xs-10 col-sm-6"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="clearfix form-actions">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button class="btn btn-info" type="submit">
+                                    <i class="ace-icon fa fa-check bigger-110"></i>
+                                    Decode
+                                </button>
+                                &nbsp; &nbsp; &nbsp;
+                                <button class="btn" type="reset">
+                                    <i class="ace-icon fa fa-undo bigger-110"></i>
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="js">
+    <script>
+        $(function () {
+            $(".nav .active").removeClass("active open");
+            $(".nav > li:eq(5)").addClass("active open");
+            $(".nav > li:eq(5) > .submenu > li:eq(0)").addClass("active");
+        });
+    </script>
+</th:block>
+</body>
+</html>

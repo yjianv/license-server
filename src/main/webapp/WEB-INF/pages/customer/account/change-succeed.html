@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/customer">
+<head>
+    <title>密码修改成功</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/customer/}" href="/admin/">主页</a>
+            </li>
+            <li class="active">密码修改成功</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    密码修改成功
+                </h1>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    恭喜您，密码修改成功
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="js">
+    <script>
+        $(function () {
+            $(".nav .active").removeClass("active open");
+            $(".nav > li:eq(2)").addClass("active open");
+            $(".nav > li:eq(2) > .submenu > li:eq(0)").addClass("active");
+        });
+    </script>
+</th:block>
+</body>
+</html>

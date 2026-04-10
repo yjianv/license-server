@@ -1,0 +1,38 @@
+.search-area {
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px #e9e9e9 solid;
+    margin-bottom: 40px;
+}
+
+.search-area .search-table {
+    border-bottom: 1px solid #e9e9e9;
+    margin-bottom: 0;
+}
+.search-area .search-table .td-title{
+    width: 200px;
+    text-align: right;
+    background: #f2f2f2;
+}
+
+.search-area .search-table .td-input{
+    width: 300px;
+}
+
+.search-area .search-table tr:first-child td {
+    border-top-width: 0;
+}
+
+.search-area .search-bar {
+    text-align: right;
+    margin: 10px 10px;
+}
+
+.page-search{
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px #e9e9e9 solid;
+    text-align: right;
+    padding: 10px 10px;
+    margin-bottom: 20px;
+}

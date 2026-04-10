@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/admin">
+<head>
+    <title>控制台</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/admin/}" href="/admin/">主页</a>
+            </li>
+            <li class="active">控制台</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    控制台
+                    <small>
+                        <i class="ace-icon fa fa-angle-double-right"></i>
+                        概述 &amp; 统计数据
+                    </small>
+                </h1>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="widget-box transparent">
+                                <div class="widget-header widget-header-flat">
+                                    <h4 class="widget-title lighter">
+                                        <i class="ace-icon fa fa-star orange"></i>
+                                        最近20条激活信息
+                                    </h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="widget-body">
+                                    <div class="widget-main no-padding">
+                                        <table class="table table-bordered table-striped">
+                                            <thead class="thin-border-bottom">
+                                            <tr>
+                                                <th>
+                                                    <i class="ace-icon fa fa-caret-right blue"></i>客户
+                                                </th>
+                                                <th>
+                                                    <i class="ace-icon fa fa-caret-right blue"></i>产品
+                                                </th>
+                                                <th class="hidden-480">
+                                                    <i class="ace-icon fa fa-caret-right blue"></i>序列号
+                                                </th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr th:each="license : ${registeredLicenses}">
+                                                    <td th:text="${license.customer.name}">山东鲁能</td>
+                                                    <td th:text="${license.product.name}">点播系统</td>
+                                                    <td class="hidden-480">
+                                                        <b th:text="${license.serialNumber}">123456789012</b>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-7">
+                            <div class="widget-box transparent">
+                                <div class="widget-header widget-header-flat">
+                                    <h4 class="widget-title lighter">
+                                        <i class="ace-icon fa fa-signal"></i>
+                                        最近7天激活统计
+                                    </h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="widget-body">
+                                    <div class="widget-main padding-4">
+                                        <div id="sales-charts">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="js">
+    <script th:src="@{/static/js/flot/jquery.flot.min.js}" src="/static/js/jquery.flot.min.js"></script>
+    <script th:src="@{/static/js/flot/jquery.flot.min.js}" src="/static/js/jquery.flot.resize.min.js"></script>
+
+    <script th:inline="javascript">
+        $(function(){
+            var d1 = $.parseJSON([[${licenseStatistical}]]);
+
+            var sales_charts = $('#sales-charts').css({'width':'100%' , 'height':'720px'});
+            $.plot("#sales-charts", [
+                { label: "激活量", data: d1 }
+            ], {
+                hoverable: true,
+                shadowSize: 0,
+                series: {
+                    lines: { show: true },
+                    points: { show: true }
+                },
+                xaxis: {
+                    ticks: 7,
+                    min: 0,
+                    max: 6,
+                    tickDecimals: 0
+                },
+                yaxis: {
+                    ticks: 20,
+                    min: 0,
+                    max: 200,
+                    tickDecimals: 0
+                },
+                grid: {
+                    backgroundColor: { colors: [ "#fff", "#fff" ] },
+                    borderWidth: 1,
+                    borderColor:'#555'
+                }
+            });
+        });
+    </script>
+</th:block>
+</body>
+</html>

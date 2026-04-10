@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/admin">
+<head>
+    <title>批量随机生成注册码</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/admin/}" href="/admin/">主页</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/license}" href="/admin/license">注册码管理</a>
+            </li>
+            <li class="active">批量随机生成注册码</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    批量随机生成注册码
+                </h1>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <form method="post" class="form-horizontal" th:object="${license}">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="productId"> 产品名称 </label>
+
+                            <div class="col-sm-9">
+                                <select class="col-xs-10 col-sm-5 " style="padding: 4px 1px;" th:field="*{productId}">
+                                    <option th:each="product: ${products}" th:value="${product.id}" th:text="${product.name}">Hello</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="customerId"> 客户名称 </label>
+
+                            <div class="col-sm-9">
+                                <select class="col-xs-10 col-sm-5" style="padding: 4px 1px;" th:field="*{customerId}">
+                                    <option th:each="customer: ${customers}" th:value="${customer.id}" th:text="${customer.name}">Hello</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="batchNumber"> 批量生成个数 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" name="batchNumber" id="batchNumber" class="col-xs-10 col-sm-5" value="10" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="trial"> 版本 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{trial}"/>
+                                <span class="help-inline col-xs-12 col-sm-7" style="margin-top: 10px; color:#0088cc;">
+                                    <span class="middle">0: 正式版 1: 试用一个月</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group has-warning">
+                            <label class="col-sm-3 control-label no-padding-right" for="integer1"> 预留数字接口1 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{integer1}"/>
+                            </div>
+                        </div>
+                        <div class="form-group has-warning">
+                            <label class="col-sm-3 control-label no-padding-right" for="integer2"> 预留数字接口2 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{integer2}"/>
+                            </div>
+                        </div>
+                        <div class="form-group has-warning">
+                            <label class="col-sm-3 control-label no-padding-right" for="integer3"> 预留数字接口3 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{integer3}"/>
+                            </div>
+                        </div>
+                        <div class="form-group has-info">
+                            <label class="col-sm-3 control-label no-padding-right" for="string1"> 预留字符串接口1 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{string1}"/>
+                            </div>
+                        </div>
+                        <div class="form-group has-info">
+                            <label class="col-sm-3 control-label no-padding-right" for="string2"> 预留字符串接口2 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{string2}"/>
+                            </div>
+                        </div>
+                        <div class="form-group has-info">
+                            <label class="col-sm-3 control-label no-padding-right" for="string3"> 预留字符串接口3 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{string3}"/>
+                            </div>
+                        </div>
+                        <!--<div class="form-group">-->
+                            <!--<label class="col-sm-3 control-label no-padding-right" for="dateTime1"> 预留时间接口1 </label>-->
+
+                            <!--<div class="col-sm-9">-->
+                                <!--<input type="text" class="col-xs-10 col-sm-5" th:field="*{dateTime1}"/>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                        <!--<div class="form-group">-->
+                            <!--<label class="col-sm-3 control-label no-padding-right" for="dateTime2"> 预留时间接口2 </label>-->
+
+                            <!--<div class="col-sm-9">-->
+                                <!--<input type="text" class="col-xs-10 col-sm-5" th:field="*{dateTime2}"/>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="userId"> 业务员 </label>
+
+                            <div class="col-sm-9">
+                                <select class="col-xs-10 col-sm-5" style="padding: 4px 1px;" th:field="*{userId}">
+                                    <option value="">无</option>
+                                    <option th:each="user: ${users}" th:value="${user.id}"
+                                            th:text="${user.userName}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="remark"> 备注 </label>
+
+                            <div class="col-sm-9">
+                                <textarea class="col-xs-10 col-sm-5" th:field="*{remark}"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="clearfix form-actions">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button class="btn btn-info" type="submit">
+                                    <i class="ace-icon fa fa-check bigger-110"></i>
+                                    提交
+                                </button>
+                                <button class="btn" type="reset">
+                                    <i class="ace-icon fa fa-undo bigger-110"></i>
+                                    重置
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="js">
+    <script>
+        $(function () {
+            $(".nav .active").removeClass("active open");
+            $(".nav > li:eq(4)").addClass("active open");
+            $(".nav > li:eq(4) > .submenu > li:eq(2)").addClass("active");
+        });
+    </script>
+</th:block>
+</body>
+</html>

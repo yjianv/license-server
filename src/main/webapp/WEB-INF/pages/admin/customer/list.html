@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/admin">
+<head>
+    <title>客户管理</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/admin/}" href="/admin/">主页</a>
+            </li>
+            <li class="active">客户管理</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    客户列表
+                </h1>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <table id="customer-table" class="table table-striped table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>客户名称</th>
+                            <th>排序号</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="css">
+
+</th:block>
+<th:block layout:fragment="js">
+    <script th:src="@{/static/js/jquery.dataTables.min.js}" src="/static/js/jquery.dataTables.min.js"></script>
+    <script th:src="@{/static/js/jquery.dataTables.bootstrap.js}"
+            src="/static/js/jquery.dataTables.bootstrap.js"></script>
+
+    <script th:inline="javascript">
+        $(function () {
+            $(".nav .active").removeClass("active open");
+            $(".nav > li:eq(2)").addClass("active open");
+            $(".nav > li:eq(2) > .submenu > li:eq(0)").addClass("active");
+
+            var ctx = [[${ctx}]];
+
+            var oTable = $('#customer-table').dataTable({
+                'bAutoWidth': false,
+                'filter': false,
+                'sort': false,
+                'info': false,
+                'serverSide': true,
+                'paging': false,
+                'paginationType': 'full_numbers',
+                'ajax': ctx + '/admin/customer/get-customers.json',
+                'columns': [
+                    {'data': 'id'},
+                    {'data': 'name'},
+                    {'data': 'orderNo'},
+                    {
+                        "data": null,
+                        "class": "center",
+                        "defaultContent": '<a href="" class="editor_remove">Delete</a>'
+                    }
+                ]
+            });
+
+            $('#customer-table').on('click', 'a.editor_edit', function (e) {
+                e.preventDefault();
+
+                var $id = $(this).parents('tr').find('td:first');
+                window.location.href = ctx + '/admin/customer/edit/' + $id.text();
+            });
+
+            $('#customer-table').on('click', 'a.editor_remove', function (e) {
+                e.preventDefault();
+
+                if (confirm('是否确认删除?')) {
+                    var $tr = $(this).parents('tr');
+                    var $id = $tr.find('td:first');
+                    var $name = $tr.find('td:eq(1)');
+
+                    $.post(ctx + "/admin/customer/delete/" + $id.text(), null, function (json) {
+                        if (json.code >= 0) {
+                            Messenger().post({
+                                message: '成功删除 ' + $name.text(),
+                                type: 'success',
+                                showCloseButton: true
+                            });
+                            $tr.remove();
+                        }
+                        else {
+                            Messenger().post({
+                                message: '删除失败',
+                                type: 'error',
+                                showCloseButton: true
+                            });
+                        }
+                    }, 'json');
+                }
+            });
+        });
+    </script>
+</th:block>
+</body>
+</html>

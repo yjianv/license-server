@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorator="layout/admin">
+<head>
+    <title>添加产品</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="breadcrumbs" id="breadcrumbs">
+        <script type="text/javascript">
+            try {
+                ace.settings.check('breadcrumbs', 'fixed')
+            } catch (e) {
+            }
+        </script>
+        <ul class="breadcrumb">
+            <li>
+                <i class="ace-icon fa fa-home home-icon"></i>
+                <a th:href="@{/admin/}" href="/admin/">主页</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/product}" href="/admin/product">产品管理</a>
+            </li>
+            <li class="active">添加产品</li>
+        </ul>
+    </div>
+    <div class="page-content">
+        <div class="page-content-area">
+            <div class="page-header">
+                <h1>
+                    添加产品
+                </h1>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <form id="create-form" method="post" class="form-horizontal" th:object="${product}">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="code"> 产品代码 </label>
+
+                            <div class="col-sm-9">
+                                <div class="clearfix">
+                                    <input type="text" class="col-xs-10 col-sm-5" th:field="*{code}"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="name"> 产品名称 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{name}"/>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label no-padding-right" for="orderNo"> 排序号 </label>
+
+                            <div class="col-sm-9">
+                                <input type="text" class="col-xs-10 col-sm-5" th:field="*{orderNo}"/>
+                            </div>
+                        </div>
+                        <div class="clearfix form-actions">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button class="btn btn-info" type="submit">
+                                    <i class="ace-icon fa fa-check bigger-110"></i>
+                                    保存
+                                </button>
+                                <button class="btn" type="reset">
+                                    <i class="ace-icon fa fa-undo bigger-110"></i>
+                                    重置
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="js">
+    <script th:src="@{/static/js/jquery.validate.min.js}" src="/static/js/jquery.validate.min.js"></script>
+
+    <script>
+        $(function () {
+            $(".nav .active").removeClass("active open");
+            $(".nav > li:eq(3)").addClass("active open");
+            $(".nav > li:eq(3) > .submenu > li:eq(1)").addClass("active");
+
+            $("#create-form").validate({
+                errorElement: 'div',
+                errorClass: 'help-block',
+                focusInvalid: false,
+                rules: {
+                    code: "required",
+                    name: "required",
+                    orderNo: {
+                        required: true,
+                        number: true
+                    }
+                },
+                messages: {
+                    code: "请输入产品代码",
+                    name: "请输入产品名称",
+                    orderNo: {
+                        required: "请输入排序号",
+                        number: "排序号格式有误(整数)"
+                    }
+                },
+                highlight: function (e) {
+                    $(e).closest('.form-group').removeClass('has-info').addClass('has-error');
+                },
+                success: function (e) {
+                    $(e).closest('.form-group').removeClass('has-error');
+                    $(e).remove();
+                }
+            });
+        });
+    </script>
+</th:block>
+</body>
+</html>

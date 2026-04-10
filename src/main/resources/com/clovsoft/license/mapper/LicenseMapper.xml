@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.clovsoft.license.mapper.LicenseMapper">
+
+    <resultMap id="LicenseWithCustomerAndProductResult" type="License">
+        <id property="id" column="id"/>
+        <result property="serialNumber" column="serial_number"/>
+        <result property="trial" column="trial"/>
+        <result property="deleted" column="deleted"/>
+        <result property="registered" column="registered"/>
+        <result property="createdOn" column="created_on"/>
+        <result property="modifiedOn" column="modified_on"/>
+        <result property="activateOn" column="activate_on"/>
+        <result property="remark" column="remark"/>
+        <association property="product" resultMap="ProductResult"/>
+        <association property="customer" resultMap="CustomerResult"/>
+    </resultMap>
+
+    <resultMap id="CustomerResult" type="Customer">
+        <id property="id" column="id"/>
+        <result property="name" column="cName"/>
+    </resultMap>
+
+    <resultMap id="ProductResult" type="Product">
+        <id property="id" column="id"/>
+        <result property="code" column="pCode"/>
+        <result property="name" column="pName"/>
+    </resultMap>
+
+    <resultMap id="BaseResultMap" type="com.clovsoft.license.domain.License">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="customer_id" jdbcType="BIGINT" property="customerId" />
+        <result column="product_id" jdbcType="BIGINT" property="productId" />
+        <result column="serial_number" jdbcType="VARCHAR" property="serialNumber" />
+        <result column="integer1" jdbcType="INTEGER" property="integer1" />
+        <result column="integer2" jdbcType="INTEGER" property="integer2" />
+        <result column="integer3" jdbcType="INTEGER" property="integer3" />
+        <result column="string1" jdbcType="VARCHAR" property="string1" />
+        <result column="string2" jdbcType="VARCHAR" property="string2" />
+        <result column="string3" jdbcType="VARCHAR" property="string3" />
+        <result column="trial" jdbcType="INTEGER" property="trial" />
+        <result column="datetime1" jdbcType="TIMESTAMP" property="datetime1" />
+        <result column="datetime2" jdbcType="TIMESTAMP" property="datetime2" />
+        <result column="request_code" jdbcType="VARCHAR" property="requestCode" />
+        <result column="response_code" jdbcType="VARCHAR" property="responseCode" />
+        <result column="created_on" jdbcType="TIMESTAMP" property="createdOn" />
+        <result column="modified_on" jdbcType="TIMESTAMP" property="modifiedOn" />
+        <result column="activate_on" jdbcType="TIMESTAMP" property="activateOn" />
+        <result column="registered" jdbcType="BIT" property="registered" />
+        <result column="deleted" jdbcType="BIT" property="deleted" />
+        <result column="last_ip" jdbcType="VARCHAR" property="lastIp" />
+        <result column="remark" jdbcType="VARCHAR" property="remark" />
+        <result column="decrypt_request" jdbcType="VARCHAR" property="decryptRequest" />
+        <result column="user_id" jdbcType="INTEGER" property="userId" />
+
+        <result column="productName" jdbcType="VARCHAR" property="productName" />
+        <result column="customerName" jdbcType="VARCHAR" property="customerName" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, customer_id, product_id, serial_number, integer1, integer2, integer3, string1,
+        string2, string3, trial, datetime1, datetime2, request_code, response_code, created_on,
+        modified_on, activate_on, registered, deleted, last_ip, remark, decrypt_request, user_id
+    </sql>
+
+    <insert id="insertSelective" parameterType="com.clovsoft.license.domain.License">
+        insert into license
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="customerId != null">
+                customer_id,
+            </if>
+            <if test="productId != null">
+                product_id,
+            </if>
+            <if test="serialNumber != null">
+                serial_number,
+            </if>
+            <if test="integer1 != null">
+                integer1,
+            </if>
+            <if test="integer2 != null">
+                integer2,
+            </if>
+            <if test="integer3 != null">
+                integer3,
+            </if>
+            <if test="string1 != null">
+                string1,
+            </if>
+            <if test="string2 != null">
+                string2,
+            </if>
+            <if test="string3 != null">
+                string3,
+            </if>
+            <if test="trial != null">
+                trial,
+            </if>
+            <if test="datetime1 != null">
+                datetime1,
+            </if>
+            <if test="datetime2 != null">
+                datetime2,
+            </if>
+            <if test="requestCode != null">
+                request_code,
+            </if>
+            <if test="responseCode != null">
+                response_code,
+            </if>
+            <if test="createdOn != null">
+                created_on,
+            </if>
+            <if test="modifiedOn != null">
+                modified_on,
+            </if>
+            <if test="activateOn != null">
+                activate_on,
+            </if>
+            <if test="registered != null">
+                registered,
+            </if>
+            <if test="deleted != null">
+                deleted,
+            </if>
+            <if test="lastIp != null">
+                last_ip,
+            </if>
+            <if test="remark != null">
+                remark,
+            </if>
+            <if test="decryptRequest != null">
+                decrypt_request,
+            </if>
+            <if test="userId != null">
+                user_id,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="customerId != null">
+                #{customerId,jdbcType=BIGINT},
+            </if>
+            <if test="productId != null">
+                #{productId,jdbcType=BIGINT},
+            </if>
+            <if test="serialNumber != null">
+                #{serialNumber,jdbcType=VARCHAR},
+            </if>
+            <if test="integer1 != null">
+                #{integer1,jdbcType=INTEGER},
+            </if>
+            <if test="integer2 != null">
+                #{integer2,jdbcType=INTEGER},
+            </if>
+            <if test="integer3 != null">
+                #{integer3,jdbcType=INTEGER},
+            </if>
+            <if test="string1 != null">
+                #{string1,jdbcType=VARCHAR},
+            </if>
+            <if test="string2 != null">
+                #{string2,jdbcType=VARCHAR},
+            </if>
+            <if test="string3 != null">
+                #{string3,jdbcType=VARCHAR},
+            </if>
+            <if test="trial != null">
+                #{trial,jdbcType=INTEGER},
+            </if>
+            <if test="datetime1 != null">
+                #{datetime1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="datetime2 != null">
+                #{datetime2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="requestCode != null">
+                #{requestCode,jdbcType=VARCHAR},
+            </if>
+            <if test="responseCode != null">
+                #{responseCode,jdbcType=VARCHAR},
+            </if>
+            <if test="createdOn != null">
+                #{createdOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="modifiedOn != null">
+                #{modifiedOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="activateOn != null">
+                #{activateOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="registered != null">
+                #{registered,jdbcType=BIT},
+            </if>
+            <if test="deleted != null">
+                #{deleted,jdbcType=BIT},
+            </if>
+            <if test="lastIp != null">
+                #{lastIp,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="decryptRequest != null">
+                #{decryptRequest,jdbcType=VARCHAR},
+            </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.clovsoft.license.domain.License">
+        update license
+        <set>
+            <if test="customerId != null">
+                customer_id = #{customerId,jdbcType=BIGINT},
+            </if>
+            <if test="productId != null">
+                product_id = #{productId,jdbcType=BIGINT},
+            </if>
+            <if test="serialNumber != null">
+                serial_number = #{serialNumber,jdbcType=VARCHAR},
+            </if>
+            <if test="integer1 != null">
+                integer1 = #{integer1,jdbcType=INTEGER},
+            </if>
+            <if test="integer2 != null">
+                integer2 = #{integer2,jdbcType=INTEGER},
+            </if>
+            <if test="integer3 != null">
+                integer3 = #{integer3,jdbcType=INTEGER},
+            </if>
+            <if test="string1 != null">
+                string1 = #{string1,jdbcType=VARCHAR},
+            </if>
+            <if test="string2 != null">
+                string2 = #{string2,jdbcType=VARCHAR},
+            </if>
+            <if test="string3 != null">
+                string3 = #{string3,jdbcType=VARCHAR},
+            </if>
+            <if test="trial != null">
+                trial = #{trial,jdbcType=INTEGER},
+            </if>
+            <if test="datetime1 != null">
+                datetime1 = #{datetime1,jdbcType=TIMESTAMP},
+            </if>
+            <if test="datetime2 != null">
+                datetime2 = #{datetime2,jdbcType=TIMESTAMP},
+            </if>
+            <if test="requestCode != null">
+                request_code = #{requestCode,jdbcType=VARCHAR},
+            </if>
+            <if test="responseCode != null">
+                response_code = #{responseCode,jdbcType=VARCHAR},
+            </if>
+            <if test="createdOn != null">
+                created_on = #{createdOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="modifiedOn != null">
+                modified_on = #{modifiedOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="activateOn != null">
+                activate_on = #{activateOn,jdbcType=TIMESTAMP},
+            </if>
+            <if test="registered != null">
+                registered = #{registered,jdbcType=BIT},
+            </if>
+            <if test="deleted != null">
+                deleted = #{deleted,jdbcType=BIT},
+            </if>
+            <if test="lastIp != null">
+                last_ip = #{lastIp,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="decryptRequest != null">
+                decrypt_request = #{decryptRequest,jdbcType=VARCHAR},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from license
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="getLicenseList" resultMap="BaseResultMap">
+        select l.*, p.name productName, c.name customerName
+        from license l
+        left join product p on l.product_id = p.id
+        left join customer c on l.customer_id = c.id
+        where l.deleted = false
+        <if test="serialNumber != null and serialNumber != ''">
+            and l.serial_number = #{serialNumber,jdbcType=VARCHAR}
+        </if>
+        <if test="customerName != null and customerName != ''">
+            and c.name like CONCAT('%', #{customerName,jdbcType=VARCHAR}, '%')
+        </if>
+        <if test="productName != null and productName != ''">
+            and p.name like CONCAT('%', #{productName,jdbcType=VARCHAR}, '%')
+        </if>
+        <if test="beginCreateDate != null">
+            and l.created_on &gt; #{beginCreateDate,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateDate != null">
+            and l.created_on &lt; #{endCreateDate,jdbcType=TIMESTAMP}
+        </if>
+        <if test="decryptRequest != null and decryptRequest != ''">
+            and l.decrypt_request like CONCAT('%', #{decryptRequest,jdbcType=VARCHAR}, '%')
+        </if>
+        order by id desc
+    </select>
+
+    <select id="listLicenses" resultMap="BaseResultMap">
+        select l.*, p.name productName, c.name customerName
+        from license l
+        left join product p on l.product_id = p.id
+        left join customer c on l.customer_id = c.id
+        where l.deleted = false
+        <if test="serialNumber != null and serialNumber != ''">
+            and l.serial_number = #{serialNumber,jdbcType=VARCHAR}
+        </if>
+        <if test="customerId != null">
+            and l.customer_id = #{customerId,jdbcType=INTEGER}
+        </if>
+        <if test="userId != null">
+            and l.user_id = #{userId,jdbcType=INTEGER}
+        </if>
+        order by id desc
+    </select>
+</mapper>
